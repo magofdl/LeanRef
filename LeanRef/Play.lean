@@ -1,3 +1,4 @@
+import LeanRef.Shootout
 import LeanRef.Match
 import LeanRef.Restarts
 namespace LeanRef
@@ -40,14 +41,21 @@ def goal (whollyAcross : Bool) (betweenPostsBelowBar : Bool) (attackingOffence :
 def result (homeGoals : Nat) (awayGoals : Nat) : String :=
   if homeGoals > awayGoals then "home" else if awayGoals > homeGoals then "away" else "draw"
 
--- @10.3 Alternating kicks, first team kicks first. Reject impossible counts.
+-- @10.3 Alternating counted kicks, first team starts. Reject scores with no legal history.
 def shootout (firstTaken : Nat) (secondTaken : Nat) (firstGoals : Nat) (secondGoals : Nat) : String :=
-  if firstGoals > firstTaken ∨ secondGoals > secondTaken ∨ secondTaken > firstTaken ∨ firstTaken > secondTaken + 1 then "invalid"
+  if ¬ Shootout.Valid firstTaken secondTaken firstGoals secondGoals then "invalid"
   else if firstTaken ≤ 5 then
     if firstGoals > secondGoals + (5 - secondTaken) then "first"
     else if secondGoals > firstGoals + (5 - firstTaken) then "second" else "continue"
   else if firstTaken ≠ secondTaken ∨ firstGoals = secondGoals then "continue"
   else if firstGoals > secondGoals then "first" else "second"
+
+theorem shootout_accepted_iff (a b x y : Nat) :
+    shootout a b x y ≠ "invalid" ↔ Shootout.History a b x y := by
+  rw [Shootout.reachable_iff]
+  unfold shootout
+  split <;> simp_all
+  (repeat' split) <;> decide
 
 -- @11.1,11.2,11.3,11.4 Position at the relevant teammate touch, measured in signed centimetres.
 def offside (attacker : Int) (ball : Int) (secondLastOpponent : Int) (source : Source) (involvement : Involvement) : String :=
@@ -146,18 +154,33 @@ def Entry.label : Entry → String
   | .goalKick => "goalKick"
   | .corner => "corner"
 
--- @8.1,8.2,13.1,15.1,16.1,17.1 Valid restart straight into goal. Drop assumes exactly one player touched it.
-def entry (kick : Kick) (ownGoal : Bool) : String :=
+-- @8.1,8.2,13.1,15.1,16.1,17.1 Direct entry. For an indirect kick into the opponents’ goal, specify armRaised. Drop assumes one player touch.
+def entry (kick : Kick) (ownGoal : Bool) (armRaised : Option Bool := none) : String :=
   match kick with
   | .throwIn => (directEntry .throwIn ownGoal).label
   | .goalKick => (directEntry .goalKick ownGoal).label
   | .corner => (directEntry .corner ownGoal).label
-  | .indirect | .drop => if ownGoal then "corner" else "goalKick"
+  | .indirect =>
+    if ownGoal then "corner" else
+      match armRaised with
+      | none => "signalRequired"
+      | some true => "goalKick"
+      | some false => "retake"
+  | .drop => if ownGoal then "corner" else "goalKick"
   | .direct | .kickoff => if ownGoal then "corner" else "goal"
 
 -- @13.1 Indirect free kick enters the opponents' goal without a further touch.
 def indirectSignal (armRaised : Bool) : String :=
-  if armRaised then "goalKick" else "retake"
+  entry .indirect false (some armRaised)
+
+theorem indirect_signal_agrees (signal : Bool) :
+    indirectSignal signal = entry .indirect false (some signal) := rfl
+
+theorem indirect_signal_outcomes (signal : Option Bool) :
+    entry .indirect false signal = "retake" ↔ signal = some false := by
+  cases signal with
+  | none => decide
+  | some b => cases b <;> decide
 
 -- @13.2,13.3 Attacker proximity to a defensive wall when a free kick is taken.
 def wall (defenders : Nat) (attackerCm : Nat) : String :=
@@ -172,7 +195,7 @@ def secondTouch (handOffence : Bool) (ownArea : Bool) (keeper : Bool) : String :
   if !handOffence || (ownArea && keeper) then "indirectFreeKick" else foul ownArea .stopped
 
 theorem tied_score (n : Nat) : result n n = "draw" := by simp [result]
-theorem no_own_goal (k : Kick) : entry k true = "corner" := by cases k <;> rfl
+theorem no_own_goal (k : Kick) (signal : Option Bool) : entry k true signal = "corner" := by cases k <;> rfl
 theorem red_survives_advantage (t : Threat) (c : Conduct) (a b : Bool) (v : Benefit) :
     sanction t c a v .excessive b = "red" := by
   unfold sanction

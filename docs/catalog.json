@@ -903,7 +903,7 @@
     "sections": [
       "10.3"
     ],
-    "description": "Alternating kicks, first team kicks first. Reject impossible counts.",
+    "description": "Alternating counted kicks, first team starts. Reject scores with no legal history.",
     "module": "Play",
     "properties": {
       "firstTaken": {
@@ -1136,7 +1136,7 @@
       "16.1",
       "17.1"
     ],
-    "description": "Valid restart straight into goal. Drop assumes exactly one player touched it.",
+    "description": "Direct entry. For an indirect kick into the opponents\u2019 goal, specify armRaised. Drop assumes one player touch.",
     "module": "Play",
     "properties": {
       "kick": {
@@ -1153,8 +1153,17 @@
       },
       "ownGoal": {
         "type": "boolean"
+      },
+      "armRaised": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
-    }
+    },
+    "optional": [
+      "armRaised"
+    ]
   },
   "indirectSignal": {
     "sections": [

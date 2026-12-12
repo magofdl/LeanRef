@@ -8,7 +8,7 @@ modules = ['Offside', 'Match', 'Play', 'Decisions']
 sources = {name: (root / (name + '.lean')).read_text() for name in modules}
 sections = dict(line.split('\t') for line in Path('docs/sections.tsv').read_text().splitlines())
 slugs = Path('docs/sources.txt').read_text().splitlines()
-types = {'Bool': {'type': 'boolean'}, 'Int': {'type': 'integer'},
+types = {'Option Bool': {'type': ['boolean', 'null']}, 'Bool': {'type': 'boolean'}, 'Int': {'type': 'integer'},
          'Nat': {'type': 'integer', 'minimum': 0}}
 for text in sources.values():
     for name, body in re.findall(r'inductive (\w+) where\n(.*?)  deriving', text, re.S):
@@ -21,15 +21,24 @@ for module, text in sources.items():
     matches = re.findall(r'-- @([\d.,VAR]+) (.+)\ndef (\w+) (.*) : String :=', text)
     assert len(matches) == text.count('-- @')
     for refs, description, name, signature in matches:
-        fields = re.findall(r'\((\w+) : (\w+)\)', signature)
+        fields = re.findall(r'\((\w+) : (\w+|Option Bool)(?: := none)?\)', signature)
         assert fields and len(fields) == signature.count('(')
         assert name not in catalog and set(refs.split(',')) <= sections.keys()
         catalog[name] = dict(sections=refs.split(','), description=description,
                              module=module, properties={k: types[t] for k, t in fields})
+        optional = [k for k,t in fields if t.startswith('Option ')]
+        if optional:
+            catalog[name]['optional'] = optional
         body = [f'private def decode_{name} (j : Json) : Except String String := do']
         for key, typ in fields:
+            if key in optional:
+                typ = f'({typ})'
             body.append(f'  let {key} ← j.getObjValAs? {typ} "{key}"')
-        body.append(f'  if (← j.getObj?).size != {len(fields)} then throw "Unexpected field"')
+        if optional:
+            keys = json.dumps([k for k,t in fields])
+            body.append(f'  if (← j.getObj?).any (fun key _ => !{keys}.contains key) then throw "Unexpected field"')
+        else:
+            body.append(f'  if (← j.getObj?).size != {len(fields)} then throw "Unexpected field"')
         body.append('  return LeanRef.' + name + ' ' + ' '.join(k for k, t in fields))
         decoders.append('\n'.join(body))
         routes.append(f'  | "{name}" => decode_{name} facts')

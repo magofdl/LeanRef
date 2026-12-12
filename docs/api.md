@@ -81,3 +81,29 @@ returns a reason and explanation. `lake exe leanref generate` emits 112
 synthetic offside combinations. `lake exe leanref decide` reads one JSON
 request per line and writes one decision or error per line. It accepts
 a mixed stream of operations and continues after invalid lines.
+
+## Decision changes in 1.1
+
+For a direct entry from an indirect free kick into the opponents' goal,
+`entry` now considers the referee's signal. The optional Boolean `armRaised`
+may be omitted or null in HTTP and CLI requests. Strict tool callers should
+supply null for unknown information. A `signalRequired` response asks for
+the missing fact. It is not a restart award. Other kicks ignore the field.
+An own-goal entry still awards a corner. The older `indirectSignal` tool
+delegates to the same decision.
+
+```json
+{"rule":"entry","facts":{"kick":"indirect","ownGoal":false,"armRaised":false}}
+```
+
+This returns `retake`. With a raised arm it returns `goalKick`.
+
+For `shootout`, count only completed kicks, including forfeited kicks
+recorded as misses. Do not count a kick that must be retaken. The first
+team in the request kicks first. A well-formed but unreachable scoreboard
+returns HTTP 200 with decision `invalid`. Invalid JSON or field types still
+produce HTTP 400. The following example used to return `continue`.
+
+```json
+{"rule":"shootout","facts":{"firstTaken":6,"secondTaken":5,"firstGoals":6,"secondGoals":0}}
+```

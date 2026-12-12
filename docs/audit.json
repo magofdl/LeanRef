@@ -1,0 +1,158 @@
+{
+  "checks": {
+    "currentEdition": 18,
+    "directOwnGoal": 21,
+    "feintCard": 4,
+    "feintRestart": 2,
+    "fieldsWithInfluence": 260,
+    "irrelevantSignal": 18,
+    "reachable": 188,
+    "signalAgreement": 2,
+    "signalException": 3,
+    "singleTouchDrop": 2,
+    "unreachable": 3908,
+    "videoAreaDiscipline": 4
+  },
+  "combinations": 16988,
+  "editionComparisons": [
+    {
+      "decision": "yellow",
+      "edition": "season2025",
+      "facts": {
+        "edition": "season2025"
+      },
+      "rule": "dogsoAfterGoal",
+      "scope": "Same incident under two editions. No separate physical misconduct.",
+      "sections": [
+        "12.4"
+      ]
+    },
+    {
+      "decision": "noCard",
+      "edition": "season2026",
+      "facts": {
+        "edition": "season2026"
+      },
+      "rule": "dogsoAfterGoal",
+      "scope": "Same incident under two editions. No separate physical misconduct.",
+      "sections": [
+        "12.4"
+      ]
+    },
+    {
+      "decision": "retainRestart",
+      "edition": "season2025",
+      "facts": {
+        "edition": "season2025",
+        "throwIn": true
+      },
+      "rule": "expiredRestart",
+      "scope": "Expired, signalled countdown. Only the restart is compared.",
+      "sections": [
+        "15.2",
+        "16.2"
+      ]
+    },
+    {
+      "decision": "opponentThrow",
+      "edition": "season2026",
+      "facts": {
+        "edition": "season2026",
+        "throwIn": true
+      },
+      "rule": "expiredRestart",
+      "scope": "Expired, signalled countdown. Only the restart is compared.",
+      "sections": [
+        "15.2",
+        "16.2"
+      ]
+    },
+    {
+      "decision": "retainRestart",
+      "edition": "season2025",
+      "facts": {
+        "edition": "season2025",
+        "throwIn": false
+      },
+      "rule": "expiredRestart",
+      "scope": "Expired, signalled countdown. Only the restart is compared.",
+      "sections": [
+        "15.2",
+        "16.2"
+      ]
+    },
+    {
+      "decision": "corner",
+      "edition": "season2026",
+      "facts": {
+        "edition": "season2026",
+        "throwIn": false
+      },
+      "rule": "expiredRestart",
+      "scope": "Expired, signalled countdown. Only the restart is compared.",
+      "sections": [
+        "15.2",
+        "16.2"
+      ]
+    },
+    {
+      "decision": "noReview",
+      "edition": "season2025",
+      "facts": {
+        "category": "corner",
+        "cornerOptIn": true,
+        "edition": "season2025"
+      },
+      "rule": "editionReview",
+      "scope": "Review availability before a restart, assuming a clear error and no delay.",
+      "sections": [
+        "VAR"
+      ]
+    },
+    {
+      "decision": "review",
+      "edition": "season2026",
+      "facts": {
+        "category": "corner",
+        "cornerOptIn": true,
+        "edition": "season2026"
+      },
+      "rule": "editionReview",
+      "scope": "Review availability before a restart, assuming a clear error and no delay.",
+      "sections": [
+        "VAR"
+      ]
+    },
+    {
+      "decision": "noReview",
+      "edition": "season2025",
+      "facts": {
+        "category": "wrongSecondYellow",
+        "cornerOptIn": false,
+        "edition": "season2025"
+      },
+      "rule": "editionReview",
+      "scope": "Review availability before a restart, assuming a clear error and no delay.",
+      "sections": [
+        "VAR"
+      ]
+    },
+    {
+      "decision": "review",
+      "edition": "season2026",
+      "facts": {
+        "category": "wrongSecondYellow",
+        "cornerOptIn": false,
+        "edition": "season2026"
+      },
+      "rule": "editionReview",
+      "scope": "Review availability before a restart, assuming a clear error and no delay.",
+      "sections": [
+        "VAR"
+      ]
+    }
+  ],
+  "failures": {},
+  "operations": 111,
+  "unchangedEditions": []
+}

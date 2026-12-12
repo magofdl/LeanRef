@@ -28,10 +28,15 @@ def validate(item):
     if not isinstance(name, str) or name not in CATALOG:
         raise ValueError('Unknown rule')
     props = CATALOG[name]['properties']
-    if not isinstance(facts, dict) or set(facts) != set(props):
-        raise ValueError('Required fields: ' + ', '.join(props))
+    required = set(props) - set(CATALOG[name].get('optional', []))
+    if not isinstance(facts, dict) or not required <= set(facts) <= set(props):
+        raise ValueError('Required fields: ' + ', '.join(sorted(required)))
     for key, spec in props.items():
-        v = facts[key]
+        v = facts.get(key)
+        if spec['type'] == ['boolean', 'null']:
+            if v is not None and type(v) is not bool:
+                raise ValueError('Expected boolean or null for ' + key)
+            continue
         expected = {'boolean': bool, 'integer': int, 'string': str}[spec['type']]
         if type(v) is not expected or ('enum' in spec and v not in spec['enum']):
             raise ValueError('Invalid value for ' + key)

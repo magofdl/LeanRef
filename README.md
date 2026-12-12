@@ -29,6 +29,14 @@ Expected decisions are `goalKick` and `goal`. Change `throwIn` to `openPlay`
 in the second request to see `disallowForOffence`. Change 501 to 500 to
 put the scorer level with the second-last opponent.
 
+## Changes in 1.1
+
+Lean now proves that a shoot-out scoreboard is accepted exactly when an
+alternating sequence of counted kicks can reach it. Indirect free kicks
+into the opponents’ goal now distinguish a raised arm, an omitted signal
+and missing evidence. See the [audit results](docs/verification.md) and
+[API migration examples](docs/api.md#decision-changes-in-11).
+
 ## Explore
 
 | Goal | Starting point |
@@ -59,6 +67,7 @@ live officiating or validated by a referee panel.
 | Module | Responsibility |
 | --- | --- |
 | [Match](LeanRef/Match.lean) | Pitch, ball, teams, officials, equipment, time, signals |
+| [Shootout](LeanRef/Shootout.lean) | Legal kick histories and reachability proof |
 | [Play](LeanRef/Play.lean) | Live play, scoring, cards, free kicks and shoot-out arithmetic |
 | [Offside](LeanRef/Offside.lean) | Position, involvement and restart exceptions |
 | [Restarts](LeanRef/Restarts.lean) | Possession and direct entries |

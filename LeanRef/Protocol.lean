@@ -394,8 +394,9 @@ private def decode_deadBall (j : Json) : Except String String := do
 private def decode_entry (j : Json) : Except String String := do
   let kick ← j.getObjValAs? Kick "kick"
   let ownGoal ← j.getObjValAs? Bool "ownGoal"
-  if (← j.getObj?).size != 2 then throw "Unexpected field"
-  return LeanRef.entry kick ownGoal
+  let armRaised ← j.getObjValAs? (Option Bool) "armRaised"
+  if (← j.getObj?).any (fun key _ => !["kick", "ownGoal", "armRaised"].contains key) then throw "Unexpected field"
+  return LeanRef.entry kick ownGoal armRaised
 
 private def decode_indirectSignal (j : Json) : Except String String := do
   let armRaised ← j.getObjValAs? Bool "armRaised"

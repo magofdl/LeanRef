@@ -17,7 +17,10 @@ jobs:
       - uses: leanprover/lean-action@v1
       - run: lake build
       - run: python3 check_cli.py
-      - run: python3 audit.py
+      - name: Verify audit results
+        run: |
+          python3 audit.py --report docs/audit.json
+          git diff --exit-code -- docs/audit.json
       - run: python3 check_api.py
       - name: Exercise historical training mode
         run: printf '1\n2\n2\n' | python3 training.py --history --seed 42

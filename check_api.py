@@ -38,6 +38,21 @@ class ServiceTests(unittest.TestCase):
         rows = self.request('batch', [CASE, dict(CASE, facts={'elapsedMs':8000})])
         self.assertEqual([row['decision'] for row in rows], ['corner','withinLimit'])
 
+    def test_signal_and_missing_information(self):
+        facts = dict(kick='indirect', ownGoal=False)
+        for extra, expected in [({}, 'signalRequired'), ({'armRaised':None}, 'signalRequired'),
+                                ({'armRaised':True}, 'goalKick'), ({'armRaised':False}, 'retake')]:
+            result = self.request('decide', dict(rule='entry', facts={**facts, **extra}))
+            self.assertEqual(result['decision'], expected)
+        for extra in [{'armRaised':0}, {'misspelled':True}]:
+            with self.assertRaises(HTTPError) as e:
+                self.request('decide', dict(rule='entry', facts={**facts, **extra}))
+            self.assertEqual(e.exception.code, 400)
+
+    def test_impossible_history(self):
+        facts = dict(firstTaken=6, secondTaken=5, firstGoals=6, secondGoals=0)
+        self.assertEqual(self.request('decide', dict(rule='shootout', facts=facts))['decision'], 'invalid')
+
     def test_discovery(self):
         self.assertEqual(self.request('rules'), CATALOG)
         self.assertEqual({r['name'] for r in self.request('tools')}, set(CATALOG))

@@ -5,22 +5,57 @@ Use this fixed edition if the live section links have rolled forward.
 
 ## Proofs and checks
 
-- Lean checks 35 named theorems and 59 examples. The proofs apply to the
+- Lean checks 41 named theorems and 72 examples. The proofs apply to the
   definitions in this repository. They cannot establish equivalence to
   natural language or the reliability of match observations.
 - [The auditor](../audit.py) exhausts the Boolean and enumeration choices
-  and samples integer inputs around selected thresholds. Its 16,920 rows
+  and samples integer inputs around selected thresholds. Its 16,988 rows
   include artificial combinations. Every operation must have at least two
   observed outcomes. Sampling cannot establish completeness over integers.
 - Independent checks compare scoring with offside, boundary restarts with
   exemptions, disciplinary severity with threat and force, and kick outcomes
   with shoot-out rules. They also check shoot-out symmetry and VAR limits.
-  A negative control corrupts a goal in memory. The audit must detect that
-  conflict and discard the modified table.
+  Three negative controls inject an offside conflict, an impossible
+  shoot-out and an incorrect restart in separate in-memory copies. Each must
+  fail its intended check. None appears in the published findings.
 - [HTTP tests](../check_api.py) launch a temporary loopback server and call
   the compiled Lean binary. [CLI tests](../check_cli.py) also exercise the
   original offside format. The exercise answer key is checked independently
   against Lean before release.
+
+## Replaying the two regressions
+
+Run `python3 audit.py --report docs/audit.json` to reproduce the
+[independent checks](audit.json). CI compares the output to the committed
+report. A mismatch identifies a class, its count and the first input that
+reproduces it. Counts across classes may overlap. The audit also checks all
+260 operation fields for at least one pair of sampled inputs where varying
+only that field changes the answer. A missing witness could indicate either
+a redundant parameter or weak sampling.
+
+**Law 10.3.** [Shootout.lean](../LeanRef/Shootout.lean) defines legal
+histories by adding one counted kick at a time. A team cannot kick after
+the result is decided. Lean proves both directions between that definition
+and an arithmetic predicate. The theorem `shootout_accepted_iff` relates
+the actual decision function to history existence for all natural counts.
+The predicate does not enumerate earlier kicks at runtime.
+
+An independent Python traversal starts at 0–0 and explores both outcomes
+of every permitted attempt through seven rounds. Among the 4,096 tuples
+with all four counts from 0 through 7, 188 are reachable and 3,908 are
+unreachable. Replaying commit `13e97b3` identified 184 false acceptances:
+72 continuations and 56 wins for each side. All 184 now return `invalid`.
+The automated comparison checks the verdict for every tuple against the
+traversal, including sudden death. See [Law 10](https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/).
+
+**Law 13.1.** Previously the general restart calculation could not represent
+the missing signal exception. The signal-specific tool and general entry
+operation now share one implementation. The independent check exercises
+both signal values and missing evidence, and checks that unrelated restarts
+are unaffected. See [Law 13](https://www.theifab.com/laws/latest/free-kicks/).
+
+These are implementation findings. The checks do not establish that IFAB's
+text is free of conflicting interpretations.
 
 ## Five comparisons across editions
 
@@ -53,8 +88,8 @@ five-second countdown retroactively or resolve historic delay sanctions.
   resolved before imposing a tactical sanction.
 - The penalty table assumes the referee has identified the controlling
   fault and any material encroachment. Use the separate shoot-out functions
-  for kicks from the penalty mark after the match. Count-based shoot-out
-  results assume a reachable history with no previously declared winner.
+  for kicks from the penalty mark after the match. The shoot-out check establishes that at least one legal scoring
+  history exists. It cannot verify an unreported order of goals and misses.
 - VAR eligibility is distinct from overturning an outcome. The check takes
   a clear error or serious missed incident as an input. For a second yellow
   the error must be an incorrect dismissal already given. The code does

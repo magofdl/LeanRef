@@ -66,3 +66,18 @@ example : refereeSignal .indirect = "raiseArmAboveHead" := by decide
 example : assistantSignal .nearOffside = "raiseThenDown" := by decide
 example : additionalSignal false = "pointTowardsHalfway" := by decide
 example : lossReference .other false = "outsideListedScope" := by decide
+
+-- An uncatchable margin ends the shoot-out immediately.
+example : shootout 6 5 6 0 = "invalid" := by decide
+example : shootout 3 3 3 0 = "first" := by decide
+example : shootout 4 3 4 0 = "invalid" := by decide
+example : shootout 4 3 0 3 = "invalid" := by decide
+example : shootout 6 5 4 5 = "invalid" := by decide
+example : shootout 6 6 6 6 = "continue" := by decide
+example : shootout 1001 1000 800 799 = "continue" := by decide
+example : shootout 1001 1001 799 800 = "second" := by decide
+example : shootout 1001 1001 799 801 = "invalid" := by decide
+example : entry .indirect false = "signalRequired" := by decide
+example : entry .indirect false (some true) = "goalKick" := by decide
+example : entry .indirect false (some false) = "retake" := by decide
+example : entry .indirect true (some false) = "corner" := by decide
