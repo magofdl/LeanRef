@@ -1,0 +1,13 @@
+name = "LeanRef"
+version = "0.1.0"
+defaultTargets = ["LeanRef", "leanref", "Tests"]
+
+[[lean_lib]]
+name = "LeanRef"
+
+[[lean_lib]]
+name = "Tests"
+
+[[lean_exe]]
+name = "leanref"
+root = "Main"
