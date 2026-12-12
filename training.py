@@ -1,39 +1,44 @@
-"""Five referee exercises. Lean evaluates every answer."""
+"""Interactive training over the same Lean engine as the HTTP API."""
+import argparse
 import json
-import subprocess
-
-cases = [
-    ("The attacker is beyond the second-last opponent and the ball, in the "
-     "opponents' half. They receive a throw-in directly from a teammate "
-     "and score with their first touch.", 501, "throwIn", "playsBall"),
-    ("The same attacker receives a normal pass instead and touches the ball.",
-     501, "openPlay", "playsBall"),
-    ("An attacker is level with the second-last opponent, ahead of the ball. "
-     "They play a teammate's pass.", 500, "openPlay", "playsBall"),
-    ("An attacker is beyond both the ball and second-last opponent in the "
-     "opponents' half at the shot. They play the rebound from a save.",
-     501, "save", "gainsAdvantage"),
-    ("At the same position, the attacker stays still and has no influence "
-     "on play or any opponent.", 501, "openPlay", "none"),
-]
+import random
+import re
+from api import ROOT, evaluate
 
 
-def train():
+def title(value):
+    return re.sub(r'([a-z])([A-Z])', r'\1 \2', value).lower()
+
+
+def train(history=False, limit=None, seed=None):
+    cases = json.loads((ROOT / 'cases.json').read_text())
+    if history:
+        cases = [case for case in cases if 'source' in case]
+    rng = random.Random(seed)
+    rng.shuffle(cases)
+    cases = cases[:limit]
+    results = evaluate([dict(rule=c['rule'], facts=c['facts']) for c in cases])
     score = 0
-    for number, (prompt, attacker, source, involvement) in enumerate(cases, 1):
-        incident = dict(attacker=attacker, ball=300, secondLastOpponent=500,
-                        source=source, involvement=involvement)
-        verdict = json.loads(subprocess.check_output(
-            [".lake/build/bin/leanref", "offside"], text=True, input=json.dumps(incident)))
-        print(f"\n{number}. {prompt}")
-        answer = input("Offside offence? [y/n] ").strip().lower()
-        while answer not in ("y", "n"):
-            answer = input("Enter y or n: ").strip().lower()
-        correct = (answer == "y") == verdict["offsideOffence"]
-        score += correct
-        print("Correct." if correct else "Incorrect.", verdict["explanation"])
-    print(f"\nScore: {score}/{len(cases)}")
+    for number, (case, result) in enumerate(zip(cases, results), 1):
+        correct = result['decision']
+        choices = case['alternatives'] + [correct]
+        rng.shuffle(choices)
+        print(f"\n{number}. {case['question']}")
+        for i, option in enumerate(choices, 1):
+            print(i, title(option))
+        answer = input('Choose 1, 2 or 3: ').strip()
+        while answer not in ('1', '2', '3'):
+            answer = input('Enter 1, 2 or 3: ').strip()
+        ok = choices[int(answer)-1] == correct
+        score += ok
+        print('Correct.' if ok else 'Incorrect.', title(correct), '—', result['scope'])
+        print('See', ', '.join(result['sections']), case.get('source', ''))
+    print(f'\nScore: {score}/{len(cases)}')
 
 
-if __name__ == "__main__":
-    train()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--history', action='store_true')
+    parser.add_argument('--limit', type=int, choices=range(1, 33))
+    parser.add_argument('--seed', type=int)
+    train(**vars(parser.parse_args()))

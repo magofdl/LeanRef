@@ -1,0 +1,462 @@
+[
+  {
+    "question": "Can an ordinary pitch be 90 m square?",
+    "rule": "pitch",
+    "facts": {
+      "lengthCm": 9000,
+      "widthCm": 9000,
+      "international": false
+    },
+    "expected": "invalidShape",
+    "alternatives": [
+      "valid",
+      "outsideRange"
+    ]
+  },
+  {
+    "question": "Does a 105 by 68 metre pitch meet international dimensions?",
+    "rule": "pitch",
+    "facts": {
+      "lengthCm": 10500,
+      "widthCm": 6800,
+      "international": true
+    },
+    "expected": "valid",
+    "alternatives": [
+      "invalidShape",
+      "outsideRange"
+    ]
+  },
+  {
+    "question": "A spherical ball of suitable material measures 700 mm, 450 g and 1.1 atm. Does it pass?",
+    "rule": "ball",
+    "facts": {
+      "circumferenceMm": 700,
+      "grams": 450,
+      "milliAtm": 1100,
+      "spherical": true,
+      "materialSuitable": true
+    },
+    "expected": "valid",
+    "alternatives": [
+      "replace",
+      "repeatTest"
+    ]
+  },
+  {
+    "question": "The ball bursts while an untouched penalty travels forward. What next?",
+    "rule": "defectiveBall",
+    "facts": {
+      "atRestartOrEarlyPenalty": true
+    },
+    "expected": "retake",
+    "alternatives": [
+      "dropBall",
+      "indirectFreeKick"
+    ]
+  },
+  {
+    "question": "Only six eligible players including a goalkeeper remain at a restart. What is the decision?",
+    "rule": "lineup",
+    "facts": {
+      "players": 6,
+      "hasGoalkeeper": true
+    },
+    "expected": "insufficientPlayers",
+    "alternatives": [
+      "eligible",
+      "goalkeeperRequired"
+    ]
+  },
+  {
+    "question": "At the first stoppage 59 seconds after the restart, the delayed substitute has permission. Can they enter?",
+    "rule": "delayedEntry",
+    "facts": {
+      "elapsedMs": 59000,
+      "stoppage": true,
+      "permission": true
+    },
+    "expected": "wait",
+    "alternatives": [
+      "enter",
+      "cancelSubstitution"
+    ]
+  },
+  {
+    "question": "A player tapes over a necklace and is willing to comply. What must happen?",
+    "rule": "equipment",
+    "facts": {
+      "dangerous": false,
+      "jewellery": true,
+      "completeKit": true,
+      "refusesOrRepeats": false
+    },
+    "expected": "remove",
+    "alternatives": [
+      "compliant",
+      "coverWithTape"
+    ]
+  },
+  {
+    "question": "A referee notices a mistaken throw-in award after the throw has put the ball back in play. Can it be reversed?",
+    "rule": "reviseRestart",
+    "facts": {
+      "playResumed": true,
+      "realisesError": true
+    },
+    "expected": "retain",
+    "alternatives": [
+      "mayCorrect",
+      "dropBall"
+    ]
+  },
+  {
+    "question": "Who normally operates the substitution board?",
+    "rule": "official",
+    "facts": {
+      "duty": "substitutionBoard"
+    },
+    "expected": "fourthOfficial",
+    "alternatives": [
+      "assistant",
+      "VAR"
+    ]
+  },
+  {
+    "question": "Minimum added time has elapsed but a penalty is pending. What next?",
+    "rule": "endPeriod",
+    "facts": {
+      "minimumServed": true,
+      "additionalDelayOutstanding": false,
+      "penaltyPending": true
+    },
+    "expected": "completePenalty",
+    "alternatives": [
+      "mayEnd",
+      "abandon"
+    ]
+  },
+  {
+    "question": "The ball was outside the penalty area. The referee cannot determine who would have gained possession. Who receives the drop?",
+    "rule": "dropRecipient",
+    "facts": {
+      "insideArea": false,
+      "possessionIdentifiable": false
+    },
+    "expected": "lastTouch",
+    "alternatives": [
+      "defendingKeeper",
+      "attackingTeam"
+    ]
+  },
+  {
+    "question": "A pass strikes the referee and starts a promising attack on the field. What next?",
+    "rule": "refereeContact",
+    "facts": {
+      "possessionChanged": false,
+      "promisingAttack": true,
+      "directGoal": false
+    },
+    "expected": "dropBall",
+    "alternatives": [
+      "playOn",
+      "indirectFreeKick"
+    ]
+  },
+  {
+    "question": "A goalkeeper throws the ball directly into the other goal. What next?",
+    "rule": "goal",
+    "facts": {
+      "whollyAcross": true,
+      "betweenPostsBelowBar": true,
+      "attackingOffence": false,
+      "keeperThrow": true
+    },
+    "expected": "goalKick",
+    "alternatives": [
+      "goal",
+      "corner"
+    ]
+  },
+  {
+    "question": "The first team leads 3–0 after three kicks each. Who wins?",
+    "rule": "shootout",
+    "facts": {
+      "firstTaken": 3,
+      "secondTaken": 3,
+      "firstGoals": 3,
+      "secondGoals": 0
+    },
+    "expected": "first",
+    "alternatives": [
+      "second",
+      "continue"
+    ]
+  },
+  {
+    "question": "A player beyond the ball and second-last opponent directly receives a teammate’s throw-in and scores with a touch. No other issue. Verdict?",
+    "rule": "scoringPlay",
+    "facts": {
+      "attacker": 501,
+      "ball": 300,
+      "secondLastOpponent": 500,
+      "source": "throwIn"
+    },
+    "expected": "goal",
+    "alternatives": [
+      "indirectFreeKick",
+      "goalKick"
+    ]
+  },
+  {
+    "question": "An untouched throw-in goes into the opponents’ net. What next?",
+    "rule": "entry",
+    "facts": {
+      "kick": "throwIn",
+      "ownGoal": false
+    },
+    "expected": "goalKick",
+    "alternatives": [
+      "goal",
+      "corner"
+    ]
+  },
+  {
+    "question": "An attacker beyond the ball and second-last opponent plays the rebound from a save. What next?",
+    "rule": "offside",
+    "facts": {
+      "attacker": 501,
+      "ball": 300,
+      "secondLastOpponent": 500,
+      "source": "save",
+      "involvement": "gainsAdvantage"
+    },
+    "expected": "indirectFreeKick",
+    "alternatives": [
+      "playOn",
+      "directFreeKick"
+    ]
+  },
+  {
+    "question": "A player level with the second-last opponent plays a teammate’s pass. Verdict?",
+    "rule": "offside",
+    "facts": {
+      "attacker": 500,
+      "ball": 300,
+      "secondLastOpponent": 500,
+      "source": "openPlay",
+      "involvement": "playsBall"
+    },
+    "expected": "onside",
+    "alternatives": [
+      "indirectFreeKick",
+      "inactive"
+    ]
+  },
+  {
+    "question": "A previously unbooked defender denies an obvious opportunity by holding in their own area. Penalty awarded. Card?",
+    "rule": "sanction",
+    "facts": {
+      "threat": "obvious",
+      "conduct": "holding",
+      "ownArea": true,
+      "benefit": "stopped",
+      "severity": "careless",
+      "booked": false
+    },
+    "expected": "red",
+    "alternatives": [
+      "yellow",
+      "noCard"
+    ]
+  },
+  {
+    "question": "Same denial but a genuine careless challenge for the ball with a penalty awarded. Card?",
+    "rule": "sanction",
+    "facts": {
+      "threat": "obvious",
+      "conduct": "challenge",
+      "ownArea": true,
+      "benefit": "stopped",
+      "severity": "careless",
+      "booked": false
+    },
+    "expected": "yellow",
+    "alternatives": [
+      "red",
+      "noCard"
+    ]
+  },
+  {
+    "question": "The referee measures exactly eight seconds of keeper hand control. Verdict?",
+    "rule": "keeperClock",
+    "facts": {
+      "elapsedMs": 8000
+    },
+    "expected": "withinLimit",
+    "alternatives": [
+      "corner",
+      "indirectFreeKick"
+    ]
+  },
+  {
+    "question": "Keeper hand control lasts 8.1 seconds. Restart?",
+    "rule": "keeperClock",
+    "facts": {
+      "elapsedMs": 8100
+    },
+    "expected": "corner",
+    "alternatives": [
+      "withinLimit",
+      "indirectFreeKick"
+    ]
+  },
+  {
+    "question": "An attacker stands 99 cm from a three-defender wall at the kick. Restart?",
+    "rule": "wall",
+    "facts": {
+      "defenders": 3,
+      "attackerCm": 99
+    },
+    "expected": "indirectFreeKick",
+    "alternatives": [
+      "retake",
+      "playOn"
+    ]
+  },
+  {
+    "question": "A player feints illegally after completing the run-up, then scores. Restart?",
+    "rule": "penalty",
+    "facts": {
+      "fault": "feint",
+      "scored": true
+    },
+    "expected": "indirectFreeKick",
+    "alternatives": [
+      "retake",
+      "goal"
+    ]
+  },
+  {
+    "question": "A correctly delivered throw hits the ground before entering. What next?",
+    "rule": "throwDelivery",
+    "facts": {
+      "correctForm": true,
+      "groundBeforeEntry": true
+    },
+    "expected": "retake",
+    "alternatives": [
+      "opponentThrow",
+      "playOn"
+    ]
+  },
+  {
+    "question": "A goal kick is still not taken at expiry of a signalled five-second countdown. Restart?",
+    "rule": "countdown",
+    "facts": {
+      "throwIn": false,
+      "signal": true,
+      "elapsedMs": 5000
+    },
+    "expected": "corner",
+    "alternatives": [
+      "retake",
+      "indirectFreeKick"
+    ]
+  },
+  {
+    "question": "A stationary ball is correctly kicked and clearly moves inside the corner arc. Flag untouched, opponents ten metres away. Status?",
+    "rule": "cornerProcedure",
+    "facts": {
+      "stationaryInArc": true,
+      "flagMoved": false,
+      "opponentCm": 1000,
+      "clearlyMoved": true
+    },
+    "expected": "inPlay",
+    "alternatives": [
+      "retake",
+      "notInPlay"
+    ]
+  },
+  {
+    "question": "VAR spots a missed second caution before play resumes. There is no other basis for a review. Eligible?",
+    "rule": "review",
+    "facts": {
+      "category": "missedSecondYellow",
+      "enabled": true,
+      "clearOrSerious": true,
+      "resumed": false,
+      "cornerOptIn": false,
+      "immediate": true
+    },
+    "expected": "noReview",
+    "alternatives": [
+      "review",
+      "identityOnly"
+    ]
+  },
+  {
+    "question": "A clearly wrong second caution resulted in dismissal. VAR available, play has not resumed. Eligible?",
+    "rule": "review",
+    "facts": {
+      "category": "wrongSecondYellow",
+      "enabled": true,
+      "clearOrSerious": true,
+      "resumed": false,
+      "cornerOptIn": false,
+      "immediate": true
+    },
+    "expected": "review",
+    "alternatives": [
+      "noReview",
+      "disciplineOnly"
+    ]
+  },
+  {
+    "question": "Argentina–England 1986. Assume deliberate hand contact by the scorer. Under the current model, how is the contact classified?",
+    "rule": "handball",
+    "facts": {
+      "deliberate": true,
+      "unnaturallyBigger": false,
+      "scoresDirectlyOrImmediately": true
+    },
+    "expected": "offence",
+    "source": "https://inside.fifa.com/news/maradona-var-would-have-disallowed-my-goal-against-england-2901486",
+    "alternatives": [
+      "noOffence",
+      "cautionOnly"
+    ]
+  },
+  {
+    "question": "Argentina–USSR 1990. Assume an unbooked outfield player deliberately handles on the line to deny a goal and play stops. Under current rules, which card?",
+    "rule": "sanction",
+    "facts": {
+      "threat": "obvious",
+      "conduct": "deliberateHand",
+      "ownArea": true,
+      "benefit": "stopped",
+      "severity": "careless",
+      "booked": false
+    },
+    "expected": "red",
+    "source": "https://inside.fifa.com/news/maradona-var-would-have-disallowed-my-goal-against-england-2901486",
+    "alternatives": [
+      "yellow",
+      "noCard"
+    ]
+  },
+  {
+    "question": "Atlético–Real Madrid 2025. Assume accidental immediate double contact on a successful shoot-out kick. What would 2026/27 require?",
+    "rule": "shootoutDouble",
+    "facts": {
+      "scored": true
+    },
+    "expected": "retake",
+    "source": "https://www.uefa.com/news-media/news/0297-1d449595df1f-e4e8a42fabeb-1000--uefa-statement-on-var-decision-at-atletico-de-madrid-vs-re/",
+    "alternatives": [
+      "miss",
+      "goal"
+    ]
+  }
+]

@@ -26,3 +26,43 @@ example : canCorrectCorner ⟨false, true, true, false⟩ = false := by decide
 example : canCorrectCorner ⟨true, false, true, false⟩ = false := by decide
 example : canCorrectCorner ⟨true, true, false, false⟩ = false := by decide
 example : canCorrectCorner ⟨true, true, true, true⟩ = false := by decide
+
+-- Boundary decisions under the 2026/27 edition.
+example : pitch 9000 9000 false = "invalidShape" := by decide
+example : pitch 10000 6400 true = "valid" := by decide
+example : ball 700 450 1100 true true = "valid" := by decide
+example : lineup 6 true = "insufficientPlayers" := by decide
+example : lineup 7 true = "eligible" := by decide
+example : substitutionExit 10000 false false = "normalProcedure" := by decide
+example : delayedEntry 60000 true true = "enter" := by decide
+example : equipment false true true false = "remove" := by decide
+example : treatmentReturn 60000 true false true = "useTouchline" := by decide
+example : official .assistVideo = "AVAR" := by decide
+example : periods 45 45 16 false = "invalid" := by decide
+example : dropGoal 0 false = "dropAgain" := by decide
+example : refereeContact false false true = "dropBall" := by decide
+example : shootout 3 3 3 0 = "first" := by decide
+example : shootout 6 5 6 5 = "continue" := by decide
+example : scoringPlay 501 300 500 .save = "disallowForOffence" := by decide
+example : sanction .obvious .holding true .stopped .careless false = "red" := by decide
+example : sanction .obvious .challenge true .stopped .careless false = "yellow" := by decide
+example : sanction .obvious .challenge true .scored .reckless true = "secondYellowRed" := by decide
+example : keeperClock 8000 = "withinLimit" := by decide
+example : keeperClock 8001 = "corner" := by decide
+example : wall 3 100 = "noWallOffence" := by decide
+example : wall 3 99 = "indirectFreeKick" := by decide
+example : penalty .keeperAndKicker true = "indirectFreeKick" := by decide
+example : penalty .accidentalDouble false = "indirectFreeKick" := by decide
+example : shootoutDouble false = "miss" := by decide
+example : throwDelivery true true = "retake" := by decide
+example : countdown false true 4999 = "retainRestart" := by decide
+example : countdown false true 5000 = "corner" := by decide
+example : cornerProcedure true false 915 true = "inPlay" := by decide
+example : review .identity true true true false false = "identityOnly" := by decide
+example : review .exceptionalRed true true true false false = "disciplineOnly" := by decide
+example : editionReview .season2025 .corner true = "noReview" := by decide
+example : editionReview .season2026 .corner true = "review" := by decide
+example : refereeSignal .indirect = "raiseArmAboveHead" := by decide
+example : assistantSignal .nearOffside = "raiseThenDown" := by decide
+example : additionalSignal false = "pointTowardsHalfway" := by decide
+example : lossReference .other false = "outsideListedScope" := by decide

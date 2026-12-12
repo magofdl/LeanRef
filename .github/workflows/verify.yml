@@ -6,7 +6,18 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check generated files
+        run: |
+          python3 tools/catalog.py
+          git diff --exit-code
       - uses: leanprover/lean-action@v1
       - run: lake build
       - run: python3 check_cli.py
+      - run: python3 audit.py
+      - run: python3 check_api.py
+      - name: Exercise historical training mode
+        run: printf '1\n2\n2\n' | python3 training.py --history --seed 42

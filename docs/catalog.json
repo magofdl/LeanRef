@@ -1,0 +1,2071 @@
+{
+  "pitch": {
+    "sections": [
+      "1.3",
+      "1.4"
+    ],
+    "description": "Pitch dimensions in centimetres for standard adult football.",
+    "module": "Match",
+    "properties": {
+      "lengthCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "widthCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "international": {
+        "type": "boolean"
+      }
+    }
+  },
+  "goalFrame": {
+    "sections": [
+      "1.2",
+      "1.10"
+    ],
+    "description": "Check the goal opening and uniform line width in millimetres.",
+    "module": "Match",
+    "properties": {
+      "widthMm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "heightMm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "lineMm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "postMm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "secured": {
+        "type": "boolean"
+      }
+    }
+  },
+  "markings": {
+    "sections": [
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8"
+    ],
+    "description": "Standard field measurements from the inside of the posts and the goal line.",
+    "module": "Match",
+    "properties": {
+      "goalAreaCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "penaltyAreaCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "spotCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "cornerRadiusCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "flagHeightCm": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "goalTechnology": {
+    "sections": [
+      "1.11"
+    ],
+    "description": "Goal-line technology must pass the pre-match test.",
+    "module": "Match",
+    "properties": {
+      "testPassed": {
+        "type": "boolean"
+      }
+    }
+  },
+  "ball": {
+    "sections": [
+      "2.1"
+    ],
+    "description": "Physical checks at kick-off. Pressure in thousandths of an atmosphere at sea level.",
+    "module": "Match",
+    "properties": {
+      "circumferenceMm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "grams": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "milliAtm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "spherical": {
+        "type": "boolean"
+      },
+      "materialSuitable": {
+        "type": "boolean"
+      }
+    }
+  },
+  "defectiveBall": {
+    "sections": [
+      "2.2"
+    ],
+    "description": "Includes a penalty moving forward before contact with player or frame.",
+    "module": "Match",
+    "properties": {
+      "atRestartOrEarlyPenalty": {
+        "type": "boolean"
+      }
+    }
+  },
+  "spareBall": {
+    "sections": [
+      "2.3"
+    ],
+    "description": "Spare balls must meet Law 2 and remain under referee control.",
+    "module": "Match",
+    "properties": {
+      "meetsLawTwo": {
+        "type": "boolean"
+      },
+      "refereeControl": {
+        "type": "boolean"
+      }
+    }
+  },
+  "lineup": {
+    "sections": [
+      "3.1"
+    ],
+    "description": "Count eligible players per team before a start or restart, including temporary absences.",
+    "module": "Match",
+    "properties": {
+      "players": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "hasGoalkeeper": {
+        "type": "boolean"
+      }
+    }
+  },
+  "substitution": {
+    "sections": [
+      "3.2"
+    ],
+    "description": "Ordinary substitution at a stoppage. Remaining allowances come from competition rules.",
+    "module": "Match",
+    "properties": {
+      "remaining": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "windows": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "interval": {
+        "type": "boolean"
+      }
+    }
+  },
+  "substitutionExit": {
+    "sections": [
+      "3.3",
+      "3.5"
+    ],
+    "description": "Time from the last substitution indication. Exemptions include injury and safety. Assumes the player agrees to leave.",
+    "module": "Match",
+    "properties": {
+      "elapsedMs": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "exemptDelay": {
+        "type": "boolean"
+      },
+      "excessiveDelay": {
+        "type": "boolean"
+      }
+    }
+  },
+  "delayedEntry": {
+    "sections": [
+      "3.3"
+    ],
+    "description": "Entry of a delayed substitute at a stoppage, measured from the restart.",
+    "module": "Match",
+    "properties": {
+      "elapsedMs": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "stoppage": {
+        "type": "boolean"
+      },
+      "permission": {
+        "type": "boolean"
+      }
+    }
+  },
+  "keeperSwap": {
+    "sections": [
+      "3.4",
+      "3.5"
+    ],
+    "description": "Unauthorised goalkeeper exchange during play outside an exempt interval.",
+    "module": "Match",
+    "properties": {
+      "permission": {
+        "type": "boolean"
+      },
+      "exemptInterval": {
+        "type": "boolean"
+      }
+    }
+  },
+  "replaceSentOff": {
+    "sections": [
+      "3.6"
+    ],
+    "description": "Named starting player sent off after submission of the team list.",
+    "module": "Match",
+    "properties": {
+      "matchStarted": {
+        "type": "boolean"
+      }
+    }
+  },
+  "intrusion": {
+    "sections": [
+      "3.7"
+    ],
+    "description": "Extra person interfering during play, excluding goal and ball-leaving exceptions.",
+    "module": "Match",
+    "properties": {
+      "outsideAgent": {
+        "type": "boolean"
+      },
+      "insideOwnArea": {
+        "type": "boolean"
+      }
+    }
+  },
+  "reentry": {
+    "sections": [
+      "3.8"
+    ],
+    "description": "Unauthorised return when play is stopped solely for that entry.",
+    "module": "Match",
+    "properties": {
+      "interfered": {
+        "type": "boolean"
+      },
+      "insideOwnArea": {
+        "type": "boolean"
+      }
+    }
+  },
+  "extraAtGoal": {
+    "sections": [
+      "3.9"
+    ],
+    "description": "Interference by an extra team member discovered after a goal.",
+    "module": "Match",
+    "properties": {
+      "scoringTeam": {
+        "type": "boolean"
+      },
+      "restarted": {
+        "type": "boolean"
+      }
+    }
+  },
+  "captain": {
+    "sections": [
+      "3.10"
+    ],
+    "description": "Check the designated captain and identifying armband for one team.",
+    "module": "Match",
+    "properties": {
+      "designatedOnField": {
+        "type": "boolean"
+      },
+      "armband": {
+        "type": "boolean"
+      }
+    }
+  },
+  "equipment": {
+    "sections": [
+      "4.1",
+      "4.2",
+      "4.6"
+    ],
+    "description": "Equipment inspection. Taping jewellery does not resolve the problem.",
+    "module": "Match",
+    "properties": {
+      "dangerous": {
+        "type": "boolean"
+      },
+      "jewellery": {
+        "type": "boolean"
+      },
+      "completeKit": {
+        "type": "boolean"
+      },
+      "refusesOrRepeats": {
+        "type": "boolean"
+      }
+    }
+  },
+  "colours": {
+    "sections": [
+      "4.3"
+    ],
+    "description": "Team colours and matching goalkeeper shirts. Assume no other colour conflict.",
+    "module": "Match",
+    "properties": {
+      "teamsDistinct": {
+        "type": "boolean"
+      },
+      "keepersMatch": {
+        "type": "boolean"
+      },
+      "alternativeAvailable": {
+        "type": "boolean"
+      }
+    }
+  },
+  "electronics": {
+    "sections": [
+      "4.4"
+    ],
+    "description": "Player electronic communication, excluding permitted tracking equipment.",
+    "module": "Match",
+    "properties": {
+      "permittedTracking": {
+        "type": "boolean"
+      }
+    }
+  },
+  "slogan": {
+    "sections": [
+      "4.5"
+    ],
+    "description": "Prohibited personal, political or religious messages on equipment.",
+    "module": "Match",
+    "properties": {
+      "prohibited": {
+        "type": "boolean"
+      }
+    }
+  },
+  "reviseRestart": {
+    "sections": [
+      "5.2"
+    ],
+    "description": "Ordinary restart decision before the referee leaves at the end of a period.",
+    "module": "Match",
+    "properties": {
+      "playResumed": {
+        "type": "boolean"
+      },
+      "realisesError": {
+        "type": "boolean"
+      }
+    }
+  },
+  "advantage": {
+    "sections": [
+      "5.3"
+    ],
+    "description": "Assess advantage in the first few seconds following an offence.",
+    "module": "Match",
+    "properties": {
+      "benefitMaterialised": {
+        "type": "boolean"
+      },
+      "restrictedOffence": {
+        "type": "boolean"
+      },
+      "clearScoringChance": {
+        "type": "boolean"
+      }
+    }
+  },
+  "injury": {
+    "sections": [
+      "5.3"
+    ],
+    "description": "Immediate injury response. Return procedures are assessed separately.",
+    "module": "Match",
+    "properties": {
+      "serious": {
+        "type": "boolean"
+      }
+    }
+  },
+  "reviewAuthority": {
+    "sections": [
+      "5.4",
+      "6.5"
+    ],
+    "description": "Only a referee can initiate a formal review and decide the outcome.",
+    "module": "Match",
+    "properties": {
+      "isReferee": {
+        "type": "boolean"
+      }
+    }
+  },
+  "official": {
+    "sections": [
+      "6.1",
+      "6.2",
+      "6.3",
+      "6.4",
+      "6.5"
+    ],
+    "description": "Typical assignments when the full officiating crew is appointed.",
+    "module": "Match",
+    "properties": {
+      "duty": {
+        "type": "string",
+        "enum": [
+          "offside",
+          "substitutionBoard",
+          "goalLine",
+          "replaceAssistant",
+          "footage",
+          "assistVideo"
+        ]
+      }
+    }
+  },
+  "periods": {
+    "sections": [
+      "7.1",
+      "7.2"
+    ],
+    "description": "Standard match or pre-agreed reduction permitted by competition rules.",
+    "module": "Match",
+    "properties": {
+      "firstMinutes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "secondMinutes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "intervalMinutes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "reductionApproved": {
+        "type": "boolean"
+      }
+    }
+  },
+  "endPeriod": {
+    "sections": [
+      "7.3",
+      "7.4"
+    ],
+    "description": "At nominal expiry, respect announced minimum and any extra time lost.",
+    "module": "Match",
+    "properties": {
+      "minimumServed": {
+        "type": "boolean"
+      },
+      "additionalDelayOutstanding": {
+        "type": "boolean"
+      },
+      "penaltyPending": {
+        "type": "boolean"
+      }
+    }
+  },
+  "abandonment": {
+    "sections": [
+      "7.5"
+    ],
+    "description": "Abandonment subject to competition rules or organiser decision.",
+    "module": "Match",
+    "properties": {
+      "overrideApplies": {
+        "type": "boolean"
+      }
+    }
+  },
+  "surface": {
+    "sections": [
+      "1.1"
+    ],
+    "description": "Standard natural or fully artificial pitch. Includes applicable quality approvals.",
+    "module": "Match",
+    "properties": {
+      "artificial": {
+        "type": "boolean"
+      },
+      "green": {
+        "type": "boolean"
+      },
+      "approved": {
+        "type": "boolean"
+      }
+    }
+  },
+  "technicalArea": {
+    "sections": [
+      "1.9"
+    ],
+    "description": "Technical area during play.",
+    "module": "Match",
+    "properties": {
+      "occupants": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "capacity": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "givingInstructions": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "advertising": {
+    "sections": [
+      "1.12"
+    ],
+    "description": "Upright advertising clearances measured in centimetres.",
+    "module": "Match",
+    "properties": {
+      "touchlineCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "goalLineCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "netDepthCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "netCm": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "flagEmblem": {
+    "sections": [
+      "1.13"
+    ],
+    "description": "Representative emblem on a corner flag or its post during play.",
+    "module": "Match",
+    "properties": {
+      "onFabric": {
+        "type": "boolean"
+      }
+    }
+  },
+  "videoArea": {
+    "sections": [
+      "1.14",
+      "12.4"
+    ],
+    "description": "Unauthorised player or team official entering the video room or review area.",
+    "module": "Match",
+    "properties": {
+      "videoRoom": {
+        "type": "boolean"
+      }
+    }
+  },
+  "refereeKit": {
+    "sections": [
+      "5.5"
+    ],
+    "description": "Mandatory referee equipment before play.",
+    "module": "Match",
+    "properties": {
+      "whistle": {
+        "type": "boolean"
+      },
+      "watch": {
+        "type": "boolean"
+      },
+      "bothCards": {
+        "type": "boolean"
+      },
+      "recordingMeans": {
+        "type": "boolean"
+      }
+    }
+  },
+  "contactTime": {
+    "sections": [
+      "11.1",
+      "11.2"
+    ],
+    "description": "Select the timestamp for an offside snapshot.",
+    "module": "Match",
+    "properties": {
+      "keeperThrow": {
+        "type": "boolean"
+      }
+    }
+  },
+  "absentDefender": {
+    "sections": [
+      "11.2"
+    ],
+    "description": "Defending player off the field without permission. End the presumption at either reset.",
+    "module": "Match",
+    "properties": {
+      "stoppage": {
+        "type": "boolean"
+      },
+      "defencePlayedTowardsHalfwayOutsideArea": {
+        "type": "boolean"
+      }
+    }
+  },
+  "decisionMaker": {
+    "sections": [
+      "5.1",
+      "5.2",
+      "5.4"
+    ],
+    "description": "Final authority on questions of fact even after a video recommendation.",
+    "module": "Match",
+    "properties": {
+      "reviewed": {
+        "type": "boolean"
+      }
+    }
+  },
+  "refereeSignal": {
+    "sections": [
+      "5.6"
+    ],
+    "description": "Training cue for an established decision. This does not classify video.",
+    "module": "Match",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "throwIn",
+          "penalty",
+          "indirect",
+          "direct",
+          "advantage",
+          "corner",
+          "goalKick",
+          "card",
+          "check",
+          "review",
+          "countdown"
+        ]
+      }
+    }
+  },
+  "lossReference": {
+    "sections": [
+      "5.7"
+    ],
+    "description": "Index the stated loss categories only. Never determines legal liability.",
+    "module": "Match",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "participantInjury",
+          "propertyDamage",
+          "other"
+        ]
+      },
+      "relatedToMatchDecision": {
+        "type": "boolean"
+      }
+    }
+  },
+  "assistantSignal": {
+    "sections": [
+      "6.6"
+    ],
+    "description": "Assistant flag sequence, using the assistant's perspective for offside.",
+    "module": "Match",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "substitution",
+          "throwIn",
+          "corner",
+          "freeKick",
+          "goalKick",
+          "nearOffside",
+          "middleOffside",
+          "farOffside"
+        ]
+      }
+    }
+  },
+  "additionalSignal": {
+    "sections": [
+      "6.7"
+    ],
+    "description": "Additional assistant after a goal. Input states whether the crossing was unmistakable.",
+    "module": "Match",
+    "properties": {
+      "crossingObvious": {
+        "type": "boolean"
+      }
+    }
+  },
+  "opening": {
+    "sections": [
+      "8.1"
+    ],
+    "description": "Coin toss winner chooses kick-off or direction.",
+    "module": "Play",
+    "properties": {
+      "winnerChoseKickoff": {
+        "type": "boolean"
+      },
+      "secondHalf": {
+        "type": "boolean"
+      }
+    }
+  },
+  "kickoff": {
+    "sections": [
+      "8.1"
+    ],
+    "description": "Conditions before the kick. Opponent distance measured from the ball.",
+    "module": "Play",
+    "properties": {
+      "positionsCorrect": {
+        "type": "boolean"
+      },
+      "opponentCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "centreStationary": {
+        "type": "boolean"
+      },
+      "signal": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dropRecipient": {
+    "sections": [
+      "8.2"
+    ],
+    "description": "Recipient of a dropped ball at a stoppage.",
+    "module": "Play",
+    "properties": {
+      "insideArea": {
+        "type": "boolean"
+      },
+      "possessionIdentifiable": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dropped": {
+    "sections": [
+      "8.2"
+    ],
+    "description": "Check early contact and a ball leaving without touching any player.",
+    "module": "Play",
+    "properties": {
+      "earlyTouch": {
+        "type": "boolean"
+      },
+      "leftUntouched": {
+        "type": "boolean"
+      }
+    }
+  },
+  "refereeContact": {
+    "sections": [
+      "9.1",
+      "9.2"
+    ],
+    "description": "Contact with a match official on the field, before any other stoppage.",
+    "module": "Play",
+    "properties": {
+      "possessionChanged": {
+        "type": "boolean"
+      },
+      "promisingAttack": {
+        "type": "boolean"
+      },
+      "directGoal": {
+        "type": "boolean"
+      }
+    }
+  },
+  "liveBall": {
+    "sections": [
+      "9.1",
+      "9.2"
+    ],
+    "description": "Ordinary boundary crossing without official contact.",
+    "module": "Play",
+    "properties": {
+      "whollyAcross": {
+        "type": "boolean"
+      },
+      "stopped": {
+        "type": "boolean"
+      }
+    }
+  },
+  "departingBall": {
+    "sections": [
+      "9.2"
+    ],
+    "description": "Non-playing team member touches a departing live ball without unfair intent.",
+    "module": "Play",
+    "properties": {
+      "clearlyLeaving": {
+        "type": "boolean"
+      },
+      "unfairIntent": {
+        "type": "boolean"
+      }
+    }
+  },
+  "goal": {
+    "sections": [
+      "10.1"
+    ],
+    "description": "Open play, no prior whistle, no direct restart or official contact.",
+    "module": "Play",
+    "properties": {
+      "whollyAcross": {
+        "type": "boolean"
+      },
+      "betweenPostsBelowBar": {
+        "type": "boolean"
+      },
+      "attackingOffence": {
+        "type": "boolean"
+      },
+      "keeperThrow": {
+        "type": "boolean"
+      }
+    }
+  },
+  "result": {
+    "sections": [
+      "10.2"
+    ],
+    "description": "Compare final scores before any tie-breaking procedure.",
+    "module": "Play",
+    "properties": {
+      "homeGoals": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "awayGoals": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "shootout": {
+    "sections": [
+      "10.3"
+    ],
+    "description": "Alternating kicks, first team kicks first. Reject impossible counts.",
+    "module": "Play",
+    "properties": {
+      "firstTaken": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "secondTaken": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "firstGoals": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "secondGoals": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "offside": {
+    "sections": [
+      "11.1",
+      "11.2",
+      "11.3",
+      "11.4"
+    ],
+    "description": "Position at the relevant teammate touch, measured in signed centimetres.",
+    "module": "Play",
+    "properties": {
+      "attacker": {
+        "type": "integer"
+      },
+      "ball": {
+        "type": "integer"
+      },
+      "secondLastOpponent": {
+        "type": "integer"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "openPlay",
+          "throwIn",
+          "goalKick",
+          "cornerKick",
+          "deflection",
+          "save",
+          "deliberatePlay"
+        ]
+      },
+      "involvement": {
+        "type": "string",
+        "enum": [
+          "none",
+          "playsBall",
+          "interferes",
+          "gainsAdvantage"
+        ]
+      }
+    }
+  },
+  "foulSequence": {
+    "sections": [
+      "11.2",
+      "11.4"
+    ],
+    "description": "Foul on a player previously in an offside position. Assess discipline independently.",
+    "module": "Play",
+    "properties": {
+      "offsideOffenceFirst": {
+        "type": "boolean"
+      }
+    }
+  },
+  "foul": {
+    "sections": [
+      "12.1",
+      "12.4",
+      "12.5"
+    ],
+    "description": "On-field direct-free-kick offence against an opponent, ball in play.",
+    "module": "Play",
+    "properties": {
+      "ownArea": {
+        "type": "boolean"
+      },
+      "benefit": {
+        "type": "string",
+        "enum": [
+          "stopped",
+          "advantage",
+          "scored"
+        ]
+      }
+    }
+  },
+  "sanction": {
+    "sections": [
+      "12.4"
+    ],
+    "description": "Combine tactical and independent physical sanctions for one offence. Use careless for no force sanction.",
+    "module": "Play",
+    "properties": {
+      "threat": {
+        "type": "string",
+        "enum": [
+          "ordinary",
+          "promising",
+          "obvious"
+        ]
+      },
+      "conduct": {
+        "type": "string",
+        "enum": [
+          "challenge",
+          "deliberateHand",
+          "otherHand",
+          "holding"
+        ]
+      },
+      "ownArea": {
+        "type": "boolean"
+      },
+      "benefit": {
+        "type": "string",
+        "enum": [
+          "stopped",
+          "advantage",
+          "scored"
+        ]
+      },
+      "severity": {
+        "type": "string",
+        "enum": [
+          "careless",
+          "reckless",
+          "excessive"
+        ]
+      },
+      "booked": {
+        "type": "boolean"
+      }
+    }
+  },
+  "handball": {
+    "sections": [
+      "12.1"
+    ],
+    "description": "Outfield hand contact. Immediate scoring refers to the same player.",
+    "module": "Play",
+    "properties": {
+      "deliberate": {
+        "type": "boolean"
+      },
+      "unnaturallyBigger": {
+        "type": "boolean"
+      },
+      "scoresDirectlyOrImmediately": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dangerousPlay": {
+    "sections": [
+      "12.1",
+      "12.2"
+    ],
+    "description": "Dangerous play against an opponent during live play.",
+    "module": "Play",
+    "properties": {
+      "contact": {
+        "type": "boolean"
+      },
+      "ownArea": {
+        "type": "boolean"
+      }
+    }
+  },
+  "keeperHandling": {
+    "sections": [
+      "12.2"
+    ],
+    "description": "Keeper handling inside own area. Clearance exception applies to a teammate kick or throw.",
+    "module": "Play",
+    "properties": {
+      "retouchAfterRelease": {
+        "type": "boolean"
+      },
+      "deliberateKickOrDirectThrow": {
+        "type": "boolean"
+      },
+      "clearanceAttempt": {
+        "type": "boolean"
+      }
+    }
+  },
+  "keeperClock": {
+    "sections": [
+      "12.3",
+      "17.1"
+    ],
+    "description": "Continuous goalkeeper hand control in own area from the referee's assessment.",
+    "module": "Play",
+    "properties": {
+      "elapsedMs": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "deadBall": {
+    "sections": [
+      "12.5"
+    ],
+    "description": "Misconduct when the ball was already out of play.",
+    "module": "Play",
+    "properties": {
+      "misconduct": {
+        "type": "boolean"
+      }
+    }
+  },
+  "entry": {
+    "sections": [
+      "8.1",
+      "8.2",
+      "13.1",
+      "15.1",
+      "16.1",
+      "17.1"
+    ],
+    "description": "Valid restart straight into goal. Drop assumes exactly one player touched it.",
+    "module": "Play",
+    "properties": {
+      "kick": {
+        "type": "string",
+        "enum": [
+          "kickoff",
+          "direct",
+          "indirect",
+          "drop",
+          "throwIn",
+          "goalKick",
+          "corner"
+        ]
+      },
+      "ownGoal": {
+        "type": "boolean"
+      }
+    }
+  },
+  "indirectSignal": {
+    "sections": [
+      "13.1"
+    ],
+    "description": "Indirect free kick enters the opponents' goal without a further touch.",
+    "module": "Play",
+    "properties": {
+      "armRaised": {
+        "type": "boolean"
+      }
+    }
+  },
+  "wall": {
+    "sections": [
+      "13.2",
+      "13.3"
+    ],
+    "description": "Attacker proximity to a defensive wall when a free kick is taken.",
+    "module": "Play",
+    "properties": {
+      "defenders": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "attackerCm": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "encroachment": {
+    "sections": [
+      "13.3"
+    ],
+    "description": "Opponent within the required distance at a free kick, no advantage.",
+    "module": "Play",
+    "properties": {
+      "quickKick": {
+        "type": "boolean"
+      },
+      "deliberatelyPrevented": {
+        "type": "boolean"
+      }
+    }
+  },
+  "secondTouch": {
+    "sections": [
+      "8.1",
+      "13.3",
+      "14.2",
+      "15.2",
+      "16.2",
+      "17.2"
+    ],
+    "description": "Separate second touch before any other player, excluding immediate accidental penalty contact.",
+    "module": "Play",
+    "properties": {
+      "handOffence": {
+        "type": "boolean"
+      },
+      "ownArea": {
+        "type": "boolean"
+      },
+      "keeper": {
+        "type": "boolean"
+      }
+    }
+  },
+  "penaltySetup": {
+    "sections": [
+      "14.1"
+    ],
+    "description": "Pre-kick positioning. Classify impact of any violations separately.",
+    "module": "Decisions",
+    "properties": {
+      "markAndFrameReady": {
+        "type": "boolean"
+      },
+      "keeperPosition": {
+        "type": "boolean"
+      },
+      "othersCorrect": {
+        "type": "boolean"
+      },
+      "distanceCm": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "penalty": {
+    "sections": [
+      "14.2",
+      "14.3"
+    ],
+    "description": "In-match kick. Only penalised encroachment counts. Effective keeper fault means save or clear impact.",
+    "module": "Decisions",
+    "properties": {
+      "fault": {
+        "type": "string",
+        "enum": [
+          "clean",
+          "accidentalDouble",
+          "attacker",
+          "defender",
+          "both",
+          "backwards",
+          "feint",
+          "wrongKicker",
+          "keeperAndKicker",
+          "keeperEffective",
+          "keeperIneffective"
+        ]
+      },
+      "scored": {
+        "type": "boolean"
+      }
+    }
+  },
+  "penaltyDiscipline": {
+    "sections": [
+      "14.2"
+    ],
+    "description": "Individual kick-specific discipline. Prior keeper offence refers to this match.",
+    "module": "Decisions",
+    "properties": {
+      "fault": {
+        "type": "string",
+        "enum": [
+          "clean",
+          "accidentalDouble",
+          "attacker",
+          "defender",
+          "both",
+          "backwards",
+          "feint",
+          "wrongKicker",
+          "keeperAndKicker",
+          "keeperEffective",
+          "keeperIneffective"
+        ]
+      },
+      "scored": {
+        "type": "boolean"
+      },
+      "priorKeeperOffence": {
+        "type": "boolean"
+      }
+    }
+  },
+  "shootoutDouble": {
+    "sections": [
+      "10.3",
+      "14.2"
+    ],
+    "description": "Immediate accidental double contact by the kicker in a shoot-out.",
+    "module": "Decisions",
+    "properties": {
+      "scored": {
+        "type": "boolean"
+      }
+    }
+  },
+  "throwDelivery": {
+    "sections": [
+      "15.1",
+      "15.2"
+    ],
+    "description": "Delivery includes facing the pitch and correct position of both feet and hands.",
+    "module": "Decisions",
+    "properties": {
+      "correctForm": {
+        "type": "boolean"
+      },
+      "groundBeforeEntry": {
+        "type": "boolean"
+      }
+    }
+  },
+  "impedeThrow": {
+    "sections": [
+      "15.2"
+    ],
+    "description": "Opponent unfairly distracts or impedes the thrower.",
+    "module": "Decisions",
+    "properties": {
+      "taken": {
+        "type": "boolean"
+      }
+    }
+  },
+  "goalKickProcedure": {
+    "sections": [
+      "16.1",
+      "16.2"
+    ],
+    "description": "Opponent present without time to leave is excused unless interfering before the ball is live.",
+    "module": "Decisions",
+    "properties": {
+      "stationaryInGoalArea": {
+        "type": "boolean"
+      },
+      "opponentViolation": {
+        "type": "boolean"
+      },
+      "clearlyMoved": {
+        "type": "boolean"
+      }
+    }
+  },
+  "cornerProcedure": {
+    "sections": [
+      "17.1",
+      "17.2"
+    ],
+    "description": "Normal corner without a quick restart exception. No need to leave the arc.",
+    "module": "Decisions",
+    "properties": {
+      "stationaryInArc": {
+        "type": "boolean"
+      },
+      "flagMoved": {
+        "type": "boolean"
+      },
+      "opponentCm": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "clearlyMoved": {
+        "type": "boolean"
+      }
+    }
+  },
+  "countdown": {
+    "sections": [
+      "15.2",
+      "16.2",
+      "17.1"
+    ],
+    "description": "Clock starts at the referee's signal for unfair delay. Ball still out of play.",
+    "module": "Decisions",
+    "properties": {
+      "throwIn": {
+        "type": "boolean"
+      },
+      "signal": {
+        "type": "boolean"
+      },
+      "elapsedMs": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "afterTurnover": {
+    "sections": [
+      "15.2",
+      "16.2"
+    ],
+    "description": "A turnover alone is insufficient for a delay caution.",
+    "module": "Decisions",
+    "properties": {
+      "continuedExcessiveDelay": {
+        "type": "boolean"
+      }
+    }
+  },
+  "boundary": {
+    "sections": [
+      "15.1",
+      "16.1",
+      "17.1"
+    ],
+    "description": "Whole ball across a line without a goal or previous offence. Winner is opposite last touch.",
+    "module": "Decisions",
+    "properties": {
+      "touchline": {
+        "type": "boolean"
+      },
+      "lastByDefender": {
+        "type": "boolean"
+      }
+    }
+  },
+  "review": {
+    "sections": [
+      "5.4",
+      "6.5",
+      "VAR"
+    ],
+    "description": "Review eligibility. Exceptional red covers violence, spitting, biting and extremely abusive actions.",
+    "module": "Decisions",
+    "properties": {
+      "category": {
+        "type": "string",
+        "enum": [
+          "goal",
+          "penalty",
+          "directRed",
+          "exceptionalRed",
+          "wrongSecondYellow",
+          "missedSecondYellow",
+          "identity",
+          "corner",
+          "other"
+        ]
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "clearOrSerious": {
+        "type": "boolean"
+      },
+      "resumed": {
+        "type": "boolean"
+      },
+      "cornerOptIn": {
+        "type": "boolean"
+      },
+      "immediate": {
+        "type": "boolean"
+      }
+    }
+  },
+  "reviewMode": {
+    "sections": [
+      "5.4",
+      "VAR"
+    ],
+    "description": "Recommended route after eligibility is established. Referee has final discretion.",
+    "module": "Decisions",
+    "properties": {
+      "subjective": {
+        "type": "boolean"
+      }
+    }
+  },
+  "laterCard": {
+    "sections": [
+      "5.4",
+      "VAR"
+    ],
+    "description": "Subsequent sanction after the initial decision is reversed.",
+    "module": "Decisions",
+    "properties": {
+      "solelyTactical": {
+        "type": "boolean"
+      }
+    }
+  },
+  "dogsoAfterGoal": {
+    "sections": [
+      "12.4"
+    ],
+    "description": "Same incident under two editions. No separate physical misconduct.",
+    "module": "Decisions",
+    "properties": {
+      "edition": {
+        "type": "string",
+        "enum": [
+          "season2025",
+          "season2026"
+        ]
+      }
+    }
+  },
+  "expiredRestart": {
+    "sections": [
+      "15.2",
+      "16.2"
+    ],
+    "description": "Expired, signalled countdown. Only the restart is compared.",
+    "module": "Decisions",
+    "properties": {
+      "edition": {
+        "type": "string",
+        "enum": [
+          "season2025",
+          "season2026"
+        ]
+      },
+      "throwIn": {
+        "type": "boolean"
+      }
+    }
+  },
+  "editionReview": {
+    "sections": [
+      "VAR"
+    ],
+    "description": "Review availability before a restart, assuming a clear error and no delay.",
+    "module": "Decisions",
+    "properties": {
+      "edition": {
+        "type": "string",
+        "enum": [
+          "season2025",
+          "season2026"
+        ]
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "goal",
+          "penalty",
+          "directRed",
+          "exceptionalRed",
+          "wrongSecondYellow",
+          "missedSecondYellow",
+          "identity",
+          "corner",
+          "other"
+        ]
+      },
+      "cornerOptIn": {
+        "type": "boolean"
+      }
+    }
+  },
+  "competition": {
+    "sections": [
+      "3.2",
+      "7.1",
+      "7.2",
+      "10.2"
+    ],
+    "description": "Standard senior top-division competition, excluding special modification approvals.",
+    "module": "Decisions",
+    "properties": {
+      "substitutes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "intervalMinutes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "extraHalfMinutes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "extraHalvesEqual": {
+        "type": "boolean"
+      }
+    }
+  },
+  "reviewProcess": {
+    "sections": [
+      "5.4",
+      "VAR"
+    ],
+    "description": "Referee review process. Only a recommended eligible review should be presented here.",
+    "module": "Decisions",
+    "properties": {
+      "refereeInitiated": {
+        "type": "boolean"
+      },
+      "signalGiven": {
+        "type": "boolean"
+      },
+      "decisionAnnounced": {
+        "type": "boolean"
+      }
+    }
+  },
+  "scoringPlay": {
+    "sections": [
+      "11.2",
+      "11.4",
+      "10.1"
+    ],
+    "description": "A teammate passes to the scorer who plays the ball into goal. All other goal conditions satisfied.",
+    "module": "Decisions",
+    "properties": {
+      "attacker": {
+        "type": "integer"
+      },
+      "ball": {
+        "type": "integer"
+      },
+      "secondLastOpponent": {
+        "type": "integer"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "openPlay",
+          "throwIn",
+          "goalKick",
+          "cornerKick",
+          "deflection",
+          "save",
+          "deliberatePlay"
+        ]
+      }
+    }
+  },
+  "treatment": {
+    "sections": [
+      "5.3"
+    ],
+    "description": "Injury caused a stoppage or delayed a restart. Bleeding is handled independently.",
+    "module": "Decisions",
+    "properties": {
+      "reason": {
+        "type": "string",
+        "enum": [
+          "ordinary",
+          "goalkeeper",
+          "keeperCollision",
+          "teammateCollision",
+          "severe",
+          "quickCardedFoul",
+          "penaltyTaker"
+        ]
+      }
+    }
+  },
+  "treatmentReturn": {
+    "sections": [
+      "5.3"
+    ],
+    "description": "Return after mandatory treatment absence. Clock runs from restart. Entry is at a boundary.",
+    "module": "Decisions",
+    "properties": {
+      "elapsedMs": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "ballLive": {
+        "type": "boolean"
+      },
+      "touchline": {
+        "type": "boolean"
+      },
+      "permission": {
+        "type": "boolean"
+      }
+    }
+  },
+  "bleedingReturn": {
+    "sections": [
+      "5.3"
+    ],
+    "description": "Additional conditions for a player who left with bleeding.",
+    "module": "Decisions",
+    "properties": {
+      "bleedingStopped": {
+        "type": "boolean"
+      },
+      "kitClean": {
+        "type": "boolean"
+      },
+      "refereeSignal": {
+        "type": "boolean"
+      }
+    }
+  },
+  "substituteEnters": {
+    "sections": [
+      "3.3"
+    ],
+    "description": "Ordinary substitution after the outgoing player has consented, with time limits satisfied.",
+    "module": "Decisions",
+    "properties": {
+      "stoppage": {
+        "type": "boolean"
+      },
+      "playerGone": {
+        "type": "boolean"
+      },
+      "permission": {
+        "type": "boolean"
+      },
+      "halfway": {
+        "type": "boolean"
+      }
+    }
+  },
+  "belowMinimum": {
+    "sections": [
+      "3.1"
+    ],
+    "description": "Deliberate departure leaves fewer than seven. Does the referee have discretion to continue?",
+    "module": "Decisions",
+    "properties": {
+      "ballLive": {
+        "type": "boolean"
+      },
+      "deliberateDeparture": {
+        "type": "boolean"
+      }
+    }
+  },
+  "windowUse": {
+    "sections": [
+      "3.2"
+    ],
+    "description": "Standard five-substitute match. Multiple replacements at one stoppage consume one window.",
+    "module": "Decisions",
+    "properties": {
+      "atInterval": {
+        "type": "boolean"
+      },
+      "alreadyUsedThisStoppage": {
+        "type": "boolean"
+      }
+    }
+  },
+  "kit": {
+    "sections": [
+      "4.2"
+    ],
+    "description": "Shin guards and basic player equipment before kick-off.",
+    "module": "Decisions",
+    "properties": {
+      "sleevedShirt": {
+        "type": "boolean"
+      },
+      "shorts": {
+        "type": "boolean"
+      },
+      "socks": {
+        "type": "boolean"
+      },
+      "guardsCovered": {
+        "type": "boolean"
+      },
+      "footwear": {
+        "type": "boolean"
+      }
+    }
+  },
+  "equipmentReturn": {
+    "sections": [
+      "4.6"
+    ],
+    "description": "After a player leaves to correct equipment.",
+    "module": "Decisions",
+    "properties": {
+      "checked": {
+        "type": "boolean"
+      },
+      "permission": {
+        "type": "boolean"
+      }
+    }
+  },
+  "priority": {
+    "sections": [
+      "5.3"
+    ],
+    "description": "Simultaneous offences are compared in order. Positive values favour the first offence.",
+    "module": "Decisions",
+    "properties": {
+      "discipline": {
+        "type": "integer"
+      },
+      "restartSeverity": {
+        "type": "integer"
+      },
+      "physical": {
+        "type": "integer"
+      },
+      "tactical": {
+        "type": "integer"
+      }
+    }
+  },
+  "dropGoal": {
+    "sections": [
+      "8.2"
+    ],
+    "description": "Dropped ball enters a goal. Zero touches means the ball went out untouched.",
+    "module": "Decisions",
+    "properties": {
+      "distinctPlayers": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "ownGoal": {
+        "type": "boolean"
+      }
+    }
+  },
+  "prematureSignal": {
+    "sections": [
+      "10.1"
+    ],
+    "description": "Early whistle signalling a goal before the whole ball crossed the line.",
+    "module": "Decisions",
+    "properties": {
+      "wholeBallAcross": {
+        "type": "boolean"
+      }
+    }
+  },
+  "nextKicker": {
+    "sections": [
+      "10.3"
+    ],
+    "description": "Eligibility for the next kick within a shoot-out cycle.",
+    "module": "Decisions",
+    "properties": {
+      "eligible": {
+        "type": "boolean"
+      },
+      "alreadyKicked": {
+        "type": "boolean"
+      },
+      "cycleComplete": {
+        "type": "boolean"
+      }
+    }
+  },
+  "shootoutCaution": {
+    "sections": [
+      "10.3"
+    ],
+    "description": "A shoot-out caution does not combine with a caution during the match.",
+    "module": "Decisions",
+    "properties": {
+      "previousShootoutCaution": {
+        "type": "boolean"
+      }
+    }
+  },
+  "shootoutFault": {
+    "sections": [
+      "10.3"
+    ],
+    "description": "A successful or failed shoot-out kick after an offence by the kicker, excluding accidental double contact.",
+    "module": "Decisions",
+    "properties": {
+      "kickerOffended": {
+        "type": "boolean"
+      },
+      "keeperOffended": {
+        "type": "boolean"
+      },
+      "scored": {
+        "type": "boolean"
+      }
+    }
+  },
+  "discipline": {
+    "sections": [
+      "12.4"
+    ],
+    "description": "One established offence by a player. A second separate offence is assessed separately.",
+    "module": "Decisions",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "dissent",
+          "simulation",
+          "persistent",
+          "delay",
+          "unauthorisedEntry",
+          "removeShirt",
+          "trick",
+          "reckless",
+          "violent",
+          "seriousFoul",
+          "spitOrBite",
+          "abusive",
+          "enterVideoRoom",
+          "enterReviewArea"
+        ]
+      },
+      "booked": {
+        "type": "boolean"
+      }
+    }
+  },
+  "keeperTrick": {
+    "sections": [
+      "12.2",
+      "12.4"
+    ],
+    "description": "Deliberate trick to circumvent the restriction on passing to the keeper.",
+    "module": "Decisions",
+    "properties": {
+      "keeperInitiated": {
+        "type": "boolean"
+      }
+    }
+  },
+  "verbal": {
+    "sections": [
+      "12.5"
+    ],
+    "description": "Verbal offence on the field when play is stopped solely for the offence.",
+    "module": "Decisions",
+    "properties": {
+      "abusive": {
+        "type": "boolean"
+      }
+    }
+  },
+  "unidentifiedOfficial": {
+    "sections": [
+      "12.4"
+    ],
+    "description": "Unidentified offender from the technical area.",
+    "module": "Decisions",
+    "properties": {
+      "identified": {
+        "type": "boolean"
+      }
+    }
+  },
+  "goalAreaKick": {
+    "sections": [
+      "13.2"
+    ],
+    "description": "Position of a free kick for an offence inside the goal area.",
+    "module": "Decisions",
+    "properties": {
+      "attackingIndirect": {
+        "type": "boolean"
+      }
+    }
+  },
+  "penaltyEncroachment": {
+    "sections": [
+      "14.2"
+    ],
+    "description": "Classify intrusion by a teammate before the penalty. A later effect must meet the Law 14 criteria.",
+    "module": "Decisions",
+    "properties": {
+      "clearImpact": {
+        "type": "boolean"
+      },
+      "qualifyingFollowUp": {
+        "type": "boolean"
+      }
+    }
+  },
+  "penaltyFeint": {
+    "sections": [
+      "14.2"
+    ],
+    "description": "Penalty kicker's feint. During the run-up is permitted.",
+    "module": "Decisions",
+    "properties": {
+      "runUpComplete": {
+        "type": "boolean"
+      }
+    }
+  },
+  "throwForm": {
+    "sections": [
+      "15.1"
+    ],
+    "description": "Facing the field, feet on the line or outside, using both hands from behind and over the head.",
+    "module": "Decisions",
+    "properties": {
+      "facing": {
+        "type": "boolean"
+      },
+      "feet": {
+        "type": "boolean"
+      },
+      "handsAndMotion": {
+        "type": "boolean"
+      },
+      "correctPoint": {
+        "type": "boolean"
+      }
+    }
+  },
+  "replay": {
+    "sections": [
+      "5.4",
+      "VAR"
+    ],
+    "description": "Replay speed guidance for the on-field review.",
+    "module": "Decisions",
+    "properties": {
+      "intensity": {
+        "type": "boolean"
+      }
+    }
+  },
+  "reviewStop": {
+    "sections": [
+      "5.4",
+      "VAR"
+    ],
+    "description": "Timing of a review while the ball is still in play.",
+    "module": "Decisions",
+    "properties": {
+      "neutralSituation": {
+        "type": "boolean"
+      }
+    }
+  },
+  "videoFailure": {
+    "sections": [
+      "5.4",
+      "VAR"
+    ],
+    "description": "VAR or replay operator unavailable. AVAR exceptions are outside this check.",
+    "module": "Decisions",
+    "properties": {
+      "qualifiedReplacement": {
+        "type": "boolean"
+      }
+    }
+  }
+}
